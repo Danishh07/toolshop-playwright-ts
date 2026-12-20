@@ -1,19 +1,16 @@
 import { test, expect } from '@playwright/test';
-import {
-  DEFAULT_CUSTOMER_EMAIL,
-  DEFAULT_CUSTOMER_PASSWORD,
-  loginViaApi,
-} from '../../utils/authApi';
+import { loginViaApi, registerTestUser } from '../../utils/authApi';
 
 test.describe('Auth API', () => {
   test(
     'POST /users/login with valid credentials returns 200 and an access_token',
     { tag: ['@smoke', '@regression'] },
     async ({ request }) => {
+      const user = await registerTestUser(request);
       const { status, body } = await loginViaApi(
         request,
-        DEFAULT_CUSTOMER_EMAIL,
-        DEFAULT_CUSTOMER_PASSWORD
+        user.email,
+        user.password
       );
 
       expect(status).toBe(200);
@@ -29,7 +26,7 @@ test.describe('Auth API', () => {
     async ({ request }) => {
       const { status } = await loginViaApi(
         request,
-        DEFAULT_CUSTOMER_EMAIL,
+        `invalid-${Date.now()}@example.com`,
         'wrong-password-123'
       );
 

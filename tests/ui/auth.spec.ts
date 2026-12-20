@@ -1,9 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../../pages/LoginPage';
-import {
-  DEFAULT_CUSTOMER_EMAIL,
-  registerTestUser,
-} from '../../utils/authApi';
+import { registerTestUser } from '../../utils/authApi';
 
 test.describe('Authentication', () => {
   test(
@@ -35,7 +32,10 @@ test.describe('Authentication', () => {
       const loginPage = new LoginPage(page);
       await loginPage.goto();
 
-      await loginPage.login(DEFAULT_CUSTOMER_EMAIL, 'wrong-password-123');
+      await loginPage.login(
+        `invalid-ui-${Date.now()}@example.com`,
+        'wrong-password-123'
+      );
 
       await expect(page).toHaveURL(/\/auth\/login/);
       await expect(loginPage.errorMessage).toBeVisible();
