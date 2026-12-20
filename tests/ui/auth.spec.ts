@@ -1,20 +1,25 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../../pages/LoginPage';
-import { DEFAULT_CUSTOMER_EMAIL, DEFAULT_CUSTOMER_PASSWORD } from '../../utils/authApi';
+import {
+  DEFAULT_CUSTOMER_EMAIL,
+  registerTestUser,
+} from '../../utils/authApi';
 
 test.describe('Authentication', () => {
   test(
     'valid customer login via UI redirects to account page',
     { tag: ['@smoke', '@regression'] },
-    async ({ page }) => {
+    async ({ page, request }) => {
+      const user = await registerTestUser(request);
       const loginPage = new LoginPage(page);
       await loginPage.goto();
 
-      await loginPage.login(DEFAULT_CUSTOMER_EMAIL, DEFAULT_CUSTOMER_PASSWORD);
+      await loginPage.login(user.email, user.password);
 
       await expect(page).toHaveURL(/\/account/);
       await expect(loginPage.accountHeading).toBeVisible();
       await expect(loginPage.navMenu).toBeVisible();
+      await expect(loginPage.navMenu).toContainText(`${user.firstName} ${user.lastName}`);
     }
   );
 

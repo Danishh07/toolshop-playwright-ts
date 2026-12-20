@@ -15,7 +15,7 @@ export class LoginPage {
     this.passwordInput = page.locator('[data-test="password"]');
     this.submitButton = page.locator('[data-test="login-submit"]');
     this.errorMessage = page.locator('[data-test="login-error"]');
-    this.accountHeading = page.getByRole('heading', { name: 'My account' });
+    this.accountHeading = page.locator('[data-test="page-title"]');
     this.navMenu = page.locator('[data-test="nav-menu"]');
   }
 
