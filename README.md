@@ -25,6 +25,8 @@ Designed for fast feedback, maintainable architecture, and reliable CI execution
 | **Cart & Hybrid Checkout E2E** | `tests/ui/checkout.spec.ts` | Add product & verify cart item/quantity/total, hybrid API-auth + multi-step UI Cash on Delivery checkout confirmation | `@smoke`, `@regression` | 2 |
 | **Total** | **5 spec files** | **7 `@smoke` · 13 `@regression` · 4 API** | — | **13** |
 
+> **CI Note:** The `/account` UI redirect test in `tests/ui/auth.spec.ts` runs locally (`13/13`) and is skipped on CI (`12 passed, 1 skipped`) because the third-party Toolshop demo triggers Cloudflare bot verification on GitHub Actions datacenter IPs. Authentication remains verified on CI via `tests/api/auth.api.spec.ts` and the hybrid API-authenticated checkout in `tests/ui/checkout.spec.ts`.
+
 ## Project Structure
 
 ```text
